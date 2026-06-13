@@ -20,6 +20,8 @@ import reactor.core.publisher.Mono;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class AuthWebFilter implements WebFilter {
 
+    private static final String API_PREFIX = "/api/v1/";
+
     private final BearerAuthSupport support;
 
     public AuthWebFilter(TokenVerifier tokenVerifier) {
@@ -28,6 +30,13 @@ public class AuthWebFilter implements WebFilter {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
+        // API 표면(/api/v1/**)만 보호한다. actuator/health 등 인프라 경로는 통과시킨다
+        // (헬스체크가 401 로 막히면 readiness 가 실패하므로). 공개 /api/v1/auth/ 는
+        // BearerAuthSupport 가 내부에서 다시 건너뛴다.
+        String path = exchange.getRequest().getURI().getPath();
+        if (!path.startsWith(API_PREFIX)) {
+            return chain.filter(exchange);
+        }
         return support.authorize(exchange, chain::filter);
     }
 }
