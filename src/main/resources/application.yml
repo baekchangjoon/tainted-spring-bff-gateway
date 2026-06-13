@@ -1,0 +1,26 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: bff-gateway
+  webflux:
+    problemdetails:
+      enabled: true
+services:
+  authuser:
+    url: http://localhost:8081
+  diary:
+    url: http://localhost:8082
+  mindgraph:
+    url: http://localhost:8083
+  counseling:
+    url: http://localhost:8084
+  community:
+    url: http://localhost:8085
+  analytics:
+    url: http://localhost:8086
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
