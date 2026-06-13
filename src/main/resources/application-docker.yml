@@ -1,0 +1,13 @@
+services:
+  authuser:
+    url: http://auth-user:8081
+  diary:
+    url: http://diary:8082
+  mindgraph:
+    url: http://mindgraph:8083
+  counseling:
+    url: http://counseling:8084
+  community:
+    url: http://community:8085
+  analytics:
+    url: http://analytics:8086
