@@ -1,0 +1,166 @@
+{
+  "sutId" : "bff",
+  "commitSha" : "unknown",
+  "endpoints" : [ {
+    "id" : "get-api-v1-diaries-id",
+    "httpMethod" : "GET",
+    "path" : "/api/v1/diaries/{id}",
+    "handlerClass" : "com.tainted.bff.web.CompositeController",
+    "handlerMethod" : "diaryDetail",
+    "params" : [ {
+      "name" : "id",
+      "javaType" : "java.lang.String",
+      "kind" : "PATH"
+    } ],
+    "authRequired" : false
+  }, {
+    "id" : "get-api-v1-me-mood-trends",
+    "httpMethod" : "GET",
+    "path" : "/api/v1/me/mood-trends",
+    "handlerClass" : "com.tainted.bff.web.CompositeController",
+    "handlerMethod" : "moodTrends",
+    "params" : [ ],
+    "authRequired" : false
+  } ],
+  "paths" : [ {
+    "id" : "get-api-v1-diaries-id-s401-1",
+    "endpointId" : "get-api-v1-diaries-id",
+    "sampleInput" : {
+      "id" : "probe-id-95304"
+    },
+    "expectedStatus" : 401,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Unauthorized",
+      "status" : 401,
+      "detail" : "invalid or expired token"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.bff.auth.AuthWebFilter",
+      "method" : "filter",
+      "line" : 37,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "authorize",
+      "line" : 36,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "authorize",
+      "line" : 40,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "extractBearer",
+      "line" : 56,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "extractBearer",
+      "line" : 56,
+      "branchIndex" : 1
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "extractBearer",
+      "line" : 60,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "lambda$authorize$1",
+      "line" : 44,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.WebClientTokenVerifier",
+      "method" : "verify",
+      "line" : 20,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.WebClientTokenVerifier",
+      "method" : "verify",
+      "line" : 20,
+      "branchIndex" : 1
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "get-api-v1-me-mood-trends-s401-1",
+    "endpointId" : "get-api-v1-me-mood-trends",
+    "sampleInput" : { },
+    "expectedStatus" : 401,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Unauthorized",
+      "status" : 401,
+      "detail" : "invalid or expired token"
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.bff.auth.AuthWebFilter",
+      "method" : "filter",
+      "line" : 37,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "authorize",
+      "line" : 36,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "authorize",
+      "line" : 40,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "extractBearer",
+      "line" : 56,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "extractBearer",
+      "line" : 56,
+      "branchIndex" : 1
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "extractBearer",
+      "line" : 60,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.BearerAuthSupport",
+      "method" : "lambda$authorize$1",
+      "line" : 44,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.WebClientTokenVerifier",
+      "method" : "verify",
+      "line" : 20,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.bff.auth.WebClientTokenVerifier",
+      "method" : "verify",
+      "line" : 20,
+      "branchIndex" : 1
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  } ],
+  "sql" : [ ],
+  "tables" : [ ],
+  "mappers" : [ ],
+  "httpCalls" : [ ],
+  "wsEndpoints" : [ ],
+  "wsExchanges" : [ ],
+  "kafkaConsumers" : [ ],
+  "kafkaExchanges" : [ ],
+  "seeds" : [ ],
+  "capturedEventEmits" : [ ]
+}
