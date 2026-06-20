@@ -1,0 +1,4 @@
+# Static bearer header injected on every exploration request.
+# bff's AuthWebFilter forwards this token to auth-user /internal/auth/verify,
+# which the WireMock stub (auth-verify.json) answers as active=true.
+Authorization: Bearer probe-token-explore

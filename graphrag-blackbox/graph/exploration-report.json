@@ -1,0 +1,24 @@
+{
+  "endpoints" : [ {
+    "endpointId" : "get-api-v1-diaries-id",
+    "totalBranches" : 0,
+    "coveredBranches" : 0,
+    "missedBranches" : [ ],
+    "pathsByEngine" : {
+      "heuristic" : 1
+    },
+    "solverRelevantMissed" : 0
+  }, {
+    "endpointId" : "get-api-v1-me-mood-trends",
+    "totalBranches" : 0,
+    "coveredBranches" : 0,
+    "missedBranches" : [ ],
+    "pathsByEngine" : {
+      "heuristic" : 1
+    },
+    "solverRelevantMissed" : 0
+  } ],
+  "coveredAppBranches" : 9,
+  "totalAppBranches" : 18,
+  "coveredAppClasses" : [ "com.tainted.bff.auth.AuthWebFilter", "com.tainted.bff.auth.BearerAuthSupport", "com.tainted.bff.auth.WebClientTokenVerifier" ]
+}
